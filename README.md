@@ -22,7 +22,7 @@ Do not use this standard as a substitute for a safety lifecycle, risk assessment
 | **0** | Local operation | A field operator controls the equipment locally. | Required by the local operating mode | The field operator or local control system brings the equipment to a safe state. |
 | **1** | Remote monitoring | A remote user has viewer-only process visibility and no process-response responsibility. A field operator retains control. | Required by the local operating mode | The local system and field operator remain unaffected by loss of the remote link. |
 | **2** | Remote support | An assigned remote specialist analyzes or advises without remote process, configuration, alarm, or software changes. A field operator authorizes and executes process actions. | Required by the local operating mode | The field operator continues locally without remote support. |
-| **3** | Remote control | A remote operator controls the process, or supervises it with authority to intervene remotely. Local personnel are available and able to override, intervene, or perform physical work during the operating mode. | Defined presence, continuous or intermittent, during the operating mode | Local personnel take control, or the local control system reaches a defined safe state. |
+| **3** | Remote control | A remote operator controls the process, or is assigned to supervise it and intervene remotely. Local personnel are available and able to override, intervene, or perform physical work during the operating mode. | Defined presence, continuous or intermittent, during the operating mode | Local personnel take control, or the local control system reaches a defined safe state. |
 | **4** | Unattended remote operation | A remote operator controls or supervises the process without relying on personnel at the equipment. | None required during the defined operating mode | The local control system reaches and maintains a defined safe state without the remote link or a field action. |
 
 ## Classification rules
@@ -41,9 +41,9 @@ Assign the highest level for which every mandatory condition is supported by evi
 
 If a requirement for a higher level is missing, use the lower level only when that lower level's complete definition is met. If no level is fully met, return an unclassified result. If evidence is missing, return a provisional result only when the missing evidence is clearly named and the result is bounded by the available facts.
 
-A remote write to the process, configuration, alarms, or software is a remote control action, never remote support. This includes acknowledging an alarm in the control system and a single setpoint change. Classify a mode with remote writes at Level 3 or Level 4 when that level's conditions are met; otherwise return an unclassified result. Acknowledging a notification in a separate monitoring tool is not a remote write, but a remote user who must act on it has an assigned remote-support responsibility.
+A remote write to the process, configuration, alarms, or software is a remote control action. This includes acknowledging an alarm in the control system and a single setpoint change. A remote user with approved authority to make such writes is a remote operator in the Level 3 and Level 4 definitions. Classify the mode at Level 3 or Level 4 when that level's field presence and fallback conditions are met. Otherwise, or when the writes are not approved, return an unclassified result. Acknowledging a notification in a separate monitoring tool is not a remote write. A remote user who must respond to it, by assessing, advising, or escalating, has a process-response responsibility, so the mode is not Level 1.
 
-A remote dashboard alone is Level 1. Assigned remote advice with local execution is Level 2. A remote desktop connection is Level 3 only when the remote operator has approved control authority and field personnel are available and able to intervene. Level 4 requires no field action and a local safe-state response independent of the remote link.
+When the rest of the level definition is met, a remote dashboard alone is Level 1, and assigned remote advice with local execution is Level 2. A remote desktop connection is Level 3 only when the remote operator has approved control authority and field personnel are available and able to intervene. Level 4 requires no field action and a local safe-state response independent of the remote link.
 
 ## Boundary example
 
@@ -60,7 +60,7 @@ A highly automated system can operate locally at Level 0. A manually controlled 
 ```text
 System or function:
 Operating mode:
-Remote level: [0-4 and name]
+Remote level: [0-4 and name, or unclassified; mark a provisional result]
 Remote role:
 Field role:
 Control authority:
@@ -79,16 +79,16 @@ Requirements for next level:
 
 ## Relationship to existing guidance
 
-This standard adapts the clarity of established automation taxonomies without copying their domain-specific levels. Related guidance, by publisher:
+This standard adapts the clarity of established level taxonomies without copying their domain-specific levels. Related guidance, by publisher:
 
 - [SAE International](https://www.sae.org): J3016 levels of driving automation, for road vehicles.
 - [IMO](https://www.imo.org): the MASS Code, with modes of operation, remote operations centres, and fallback states, for ships.
 - [DNV](https://www.dnv.com): AROS class notations for autonomous and remotely operated ships.
-- [IOGP](https://www.iogp.org): Report 627, architectures for remote control, engineering, maintenance, and monitoring of industrial control systems.
+- [IOGP](https://www.iogp.org): Report 627, architectures for remote control, engineering, maintenance, and monitoring of industrial control systems in oil and gas.
 - [IEC](https://www.iec.ch): IEC 62443 for industrial cybersecurity, whose security levels do not classify remote operation, and IEC 61511 for safety instrumented systems.
-- [Idaho National Laboratory](https://inl.gov): proposed classes of remote operation for nuclear reactors.
+- [Idaho National Laboratory](https://inl.gov): Report INL/RPT-25-06057, proposed classes of remote operation for nuclear reactors.
 
-Each covers one industry or one property. The gap is a compact, location-neutral classification across industries that separates monitoring, support, remote control, and unattended operation while naming control authority, field presence, and fallback behavior.
+Each of these covers one industry or one property. The gap is a compact, location-neutral classification across industries that separates monitoring, support, remote control, and unattended operation while naming control authority, field presence, and fallback behavior.
 
 ## Origin
 
