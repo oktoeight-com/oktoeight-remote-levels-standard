@@ -1,6 +1,6 @@
 ---
-name: "oktoeight-remote-levels-standard"
-description: "Classify industrial remote monitoring, support, control, and unattended operation from Level 0 through Level 4."
+name: oktoeight-remote-levels-standard
+description: Classify an industrial operating mode from Level 0 (local operation) to Level 4 (unattended remote operation) with the Oktoeight Remote Levels Standard. Use when classifying or reviewing remote monitoring, remote support, remote control, or unattended operation by control authority, field presence, and fallback behavior.
 ---
 
 # Oktoeight Remote Levels Standard
@@ -15,13 +15,13 @@ Do not use it as a substitute for a safety lifecycle, risk assessment, cybersecu
 
 ## Levels
 
-| Level | Name | Definition |
-| --- | --- | --- |
-| 0 | Local operation | A field operator controls the equipment locally. Field presence is required by the local operating mode. |
-| 1 | Remote monitoring | A remote user has viewer-only process visibility and no process-response responsibility. A field operator retains control. |
-| 2 | Remote support | An assigned remote specialist analyzes or advises without remote process, configuration, alarm, or software changes. A field operator authorizes and executes process actions. |
-| 3 | Remote control | A remote operator controls the process. Local personnel are available and able to override, intervene, or perform physical work during the operating mode. |
-| 4 | Unattended remote operation | A remote operator controls or supervises the process without relying on personnel at the equipment. The local system reaches and maintains a defined safe state without the remote link or field action. |
+| Level | Name | Control authority | Field presence | Required fallback |
+| --- | --- | --- | --- | --- |
+| 0 | Local operation | A field operator controls the equipment locally. | Required by the local operating mode | The field operator or local control system brings the equipment to a safe state. |
+| 1 | Remote monitoring | A remote user has viewer-only process visibility and no process-response responsibility. A field operator retains control. | Required by the local operating mode | The local system and field operator remain unaffected by loss of the remote link. |
+| 2 | Remote support | An assigned remote specialist analyzes or advises without remote process, configuration, alarm, or software changes. A field operator authorizes and executes process actions. | Required by the local operating mode | The field operator continues locally without remote support. |
+| 3 | Remote control | A remote operator controls the process, or supervises it with authority to intervene remotely. Local personnel are available and able to override, intervene, or perform physical work during the operating mode. | Defined presence, continuous or intermittent, during the operating mode | Local personnel take control, or the local control system reaches a defined safe state. |
+| 4 | Unattended remote operation | A remote operator controls or supervises the process without relying on personnel at the equipment. | None required during the defined operating mode | The local control system reaches and maintains a defined safe state without the remote link or a field action. |
 
 ## Required inputs
 
@@ -34,6 +34,7 @@ Obtain these facts:
 - the communications path;
 - the defined safe state;
 - responses to loss of communications, supervision, power, and critical sensors;
+- the automation in use;
 - evidence for each claim; and
 - known limitations.
 
@@ -41,7 +42,7 @@ Do not infer a capability from installed technology alone. Classify the function
 
 ## Procedure
 
-1. Confirm the scope and operating mode.
+1. Confirm the scope and operating mode. Classify each materially different mode separately.
 2. Identify who controls the process during normal operation.
 3. Distinguish viewer-only monitoring from an assigned remote-support responsibility.
 4. Identify every action required from field personnel.
@@ -51,9 +52,11 @@ Do not infer a capability from installed technology alone. Classify the function
 8. State every missing requirement that prevents a higher classification.
 9. Record automation separately.
 
-A remote dashboard alone is Level 1. Assigned remote advice with local execution is Level 2. A remote desktop connection is Level 3 only when the remote operator has approved control authority and field personnel are available and able to intervene. Level 4 requires no field action and a local safe-state response independent of the remote link. Remote changes to configuration, alarms, or software are not remote support under this standard.
+If a requirement for a higher level is missing, use the lower level only when that lower level's complete definition is met. If no level is fully met, return an unclassified result. If evidence is missing, return a provisional result only when the missing evidence is clearly named and the result is bounded by the available facts.
 
-If no level is fully met, return an unclassified result. If evidence is missing, return a provisional result only when the missing evidence is clearly named and the result is bounded by the available facts.
+A remote write to the process, configuration, alarms, or software is a remote control action, never remote support. This includes acknowledging an alarm in the control system and a single setpoint change. Classify a mode with remote writes at Level 3 or Level 4 when that level's conditions are met; otherwise return an unclassified result. Acknowledging a notification in a separate monitoring tool is not a remote write, but a remote user who must act on it has an assigned remote-support responsibility.
+
+A remote dashboard alone is Level 1. Assigned remote advice with local execution is Level 2. A remote desktop connection is Level 3 only when the remote operator has approved control authority and field personnel are available and able to intervene. Level 4 requires no field action and a local safe-state response independent of the remote link.
 
 Do not credit the remote channel as an independent protection layer. Safety instrumented functions and risk-assessed failure responses must remain local and automatic unless the applicable risk assessment explicitly permits another action.
 

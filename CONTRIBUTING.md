@@ -1,4 +1,4 @@
-# Contributing
+# Contributing to the Remote Levels Standard
 
 Propose changes through a GitHub issue or pull request.
 
