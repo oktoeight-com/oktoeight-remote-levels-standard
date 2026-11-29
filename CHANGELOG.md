@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
+- Level 2 includes escalating process notifications to the field operator.
 - Level 3 includes a remote operator who is assigned to supervise the process and intervene remotely. Version 1.0.0 did not explicitly address assigned remote intervention.
 - The skill's level table now shows control authority, field presence, and fallback, as in the README.
 - The README and skill use the same wording for provisional results, dashboards, remote advice, remote desktop, Level 4, the boundary example, and the protection-layer rule.
